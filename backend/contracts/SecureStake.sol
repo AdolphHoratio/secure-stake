@@ -2,12 +2,12 @@
 pragma solidity ^0.8.24;
 
 import {FHE, euint64, externalEuint64} from "@fhevm/solidity/lib/FHE.sol";
-import {SepoliaConfig} from "@fhevm/solidity/config/ZamaConfig.sol";
+import {ZamaEthereumConfig} from "@fhevm/solidity/config/ZamaConfig.sol";
 
 /// @title SecureStake — Confidential staking with FHEVM
 /// @notice Demonstrates encrypted staking amounts and reward accrual fully computed in FHE.
 /// @dev This contract follows the same FHE usage patterns as the Zama template (fromExternal, allow/allowThis, externalEuintX inputs, returning encrypted handles).
-contract SecureStake is SepoliaConfig {
+contract SecureStake is ZamaEthereumConfig {
     // ---------------------------------------------------------------------
     // Parameters
     // ---------------------------------------------------------------------

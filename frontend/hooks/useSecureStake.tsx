@@ -163,8 +163,9 @@ export const useSecureStake = (parameters: {
         );
         setMessage("FHEVM userDecrypt completed!");
         if (isStale()) { setMessage("Ignore FHEVM decryption"); return; }
-        setClearValue({ handle: thisHandle, clear: res[thisHandle] });
-        clearValueRef.current = { handle: thisHandle, clear: res[thisHandle] };
+        const valueMap = res as unknown as Record<string, string | bigint | boolean>;
+        setClearValue({ handle: thisHandle, clear: valueMap[thisHandle] });
+        clearValueRef.current = { handle: thisHandle, clear: valueMap[thisHandle] };
       } finally {
         isDecryptingRef.current = false;
         setIsDecrypting(false);
